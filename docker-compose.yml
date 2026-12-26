@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: nutritrack-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: nutritrack
+      POSTGRES_USER: ${DB_USER:-nutri}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-nutri_dev_pass}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-nutri} -d nutritrack"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    container_name: nutritrack-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      DB_MODE: postgresql
+      DB_URL: jdbc:postgresql://db:5432/nutritrack
+      DB_USER: ${DB_USER:-nutri}
+      DB_PASSWORD: ${DB_PASSWORD:-nutri_dev_pass}
+      DB_POOL_SIZE: ${DB_POOL_SIZE:-10}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-Admin@2026!}
+      SEED_USER_PASSWORD: ${SEED_USER_PASSWORD:-User@2026!}
+
+volumes:
+  postgres_data:

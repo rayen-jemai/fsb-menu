@@ -1,0 +1,166 @@
+/* FSB Menu — Editorial Nutrition Utility Stylesheet */
+:root {
+    --bg-canvas: #FAFAF9;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #F4F4F5;
+
+    --text-primary: #18181B;
+    --text-secondary: #52525B;
+    --text-muted: #A1A1AA;
+
+    --border-hairline: #E4E4E7;
+    --border-strong: #D4D4D8;
+
+    --accent-primary: #166534;
+    --accent-primary-hover: #14532D;
+    --accent-tint: #F0FDF4;
+
+    /* Macro colors — reserved strictly for bars & charts */
+    --macro-protein: #2563EB;
+    --macro-carbs: #D97706;
+    --macro-fat: #BE123C;
+
+    --radius-sm: 6px;
+    --radius-md: 8px;
+}
+
+html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Surfaces & Cards */
+.fsb-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+}
+
+.meal-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    transition: border-color 0.15s ease;
+}
+
+.meal-card:hover {
+    border-color: var(--border-strong);
+}
+
+/* Inputs & Controls */
+.fsb-input {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fsb-input:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 2px rgba(22, 101, 52, 0.12);
+}
+
+.fsb-input::placeholder {
+    color: var(--text-muted);
+}
+
+a.fsb-btn-primary,
+button.fsb-btn-primary,
+[type='submit'].fsb-btn-primary,
+[type='button'].fsb-btn-primary,
+.fsb-btn-primary {
+    background-color: var(--accent-primary);
+    color: #FFFFFF;
+    border: 1px solid var(--accent-primary);
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+a.fsb-btn-primary:hover,
+button.fsb-btn-primary:hover,
+[type='submit'].fsb-btn-primary:hover,
+[type='button'].fsb-btn-primary:hover,
+.fsb-btn-primary:hover {
+    background-color: var(--accent-primary-hover);
+    border-color: var(--accent-primary-hover);
+    color: #FFFFFF;
+}
+
+a.fsb-btn-secondary,
+button.fsb-btn-secondary,
+[type='submit'].fsb-btn-secondary,
+[type='button'].fsb-btn-secondary,
+.fsb-btn-secondary {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+a.fsb-btn-secondary:hover,
+button.fsb-btn-secondary:hover,
+[type='submit'].fsb-btn-secondary:hover,
+[type='button'].fsb-btn-secondary:hover,
+.fsb-btn-secondary:hover {
+    background-color: var(--bg-canvas);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+}
+
+/* Macro Progress Bars */
+.macro-bar {
+    height: 6px;
+    border-radius: 3px;
+    overflow: hidden;
+    background-color: #F4F4F5;
+}
+
+.macro-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+.macro-fill-protein {
+    background-color: var(--macro-protein);
+}
+
+.macro-fill-carbs {
+    background-color: var(--macro-carbs);
+}
+
+.macro-fill-fat {
+    background-color: var(--macro-fat);
+}
+
+/* Print Layout */
+@media print {
+    header, nav, footer, .no-print {
+        display: none !important;
+    }
+    body {
+        background: #FFFFFF !important;
+        color: #18181B !important;
+    }
+    .print-card {
+        border: 1px solid #E4E4E7 !important;
+        box-shadow: none !important;
+    }
+}

@@ -1,0 +1,4 @@
+login;password
+etudiant;1234
+admin;admin123
+sara;pass2026

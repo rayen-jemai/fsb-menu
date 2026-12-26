@@ -1,0 +1,86 @@
+<header class="bg-white border-b border-[#E4E4E7] sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex justify-between items-center h-14">
+            <div class="flex items-center gap-8">
+                <a href="<c:url value='/catalogue'/>"
+                   class="text-[15px] font-semibold tracking-tight text-[#18181B] hover:text-[#166534] transition-colors">
+                    FSB Menu
+                </a>
+
+                <nav class="hidden md:flex items-center gap-6" aria-label="Primary navigation">
+                    <a href="<c:url value='/catalogue'/>"
+                       class="text-sm font-medium text-[#52525B] hover:text-[#18181B] transition-colors">
+                        Catalog
+                    </a>
+                    <c:if test="${not empty sessionScope.utilisateurObj}">
+                        <a href="<c:url value='/menu'/>"
+                           class="text-sm font-medium text-[#52525B] hover:text-[#18181B] transition-colors">
+                            My Menu
+                        </a>
+                        <a href="<c:url value='/bilan'/>"
+                           class="text-sm font-medium text-[#52525B] hover:text-[#18181B] transition-colors">
+                            Summary
+                        </a>
+                    </c:if>
+                </nav>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <c:choose>
+                    <c:when test="${not empty sessionScope.utilisateurObj}">
+                        <c:if test="${sessionScope.utilisateurObj.admin}">
+                            <a href="<c:url value='/admin/dashboard'/>"
+                               class="hidden sm:inline-block text-sm font-medium text-[#166534] hover:text-[#14532D] transition-colors mr-1">
+                                Admin
+                            </a>
+                        </c:if>
+                        <a href="<c:url value='/profile'/>"
+                           title="My profile and goals"
+                           class="hidden sm:inline-block text-sm font-medium text-[#18181B] hover:text-[#166534] transition-colors mr-1">
+                            <c:out value="${sessionScope.utilisateurObj.displayName}"/>
+                        </a>
+                        <a href="<c:url value='/logout'/>"
+                           class="fsb-btn-secondary px-3 py-1.5 text-sm">
+                            Log out
+                        </a>
+                    </c:when>
+                    <c:otherwise>
+                        <a href="<c:url value='/login'/>"
+                           class="fsb-btn-secondary px-3 py-1.5 text-sm">
+                            Sign in
+                        </a>
+                        <a href="<c:url value='/register'/>"
+                           class="fsb-btn-primary px-3 py-1.5 text-sm">
+                            Create account
+                        </a>
+                    </c:otherwise>
+                </c:choose>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div class="md:hidden flex flex-wrap items-center gap-4 py-2.5 border-t border-[#E4E4E7] text-xs font-medium">
+            <a href="<c:url value='/catalogue'/>" class="text-[#52525B] hover:text-[#18181B]">Catalog</a>
+            <c:if test="${not empty sessionScope.utilisateurObj}">
+                <a href="<c:url value='/menu'/>" class="text-[#52525B] hover:text-[#18181B]">My Menu</a>
+                <a href="<c:url value='/bilan'/>" class="text-[#52525B] hover:text-[#18181B]">Summary</a>
+                <a href="<c:url value='/profile'/>" class="text-[#52525B] hover:text-[#18181B]">Profile</a>
+                <c:if test="${sessionScope.utilisateurObj.admin}">
+                    <a href="<c:url value='/admin/dashboard'/>" class="text-[#166534]">Admin</a>
+                </c:if>
+            </c:if>
+        </div>
+    </div>
+</header>
+
+<main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+    <c:if test="${not empty requestScope.flashSuccess}">
+        <div class="mb-6 rounded-[6px] border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-sm text-[#166534]">
+            <c:out value="${requestScope.flashSuccess}"/>
+        </div>
+    </c:if>
+    <c:if test="${not empty requestScope.flashError}">
+        <div class="mb-6 rounded-[6px] border border-[#FECDD3] bg-[#FFF1F2] px-4 py-2.5 text-sm text-[#BE123C]">
+            <c:out value="${requestScope.flashError}"/>
+        </div>
+    </c:if>

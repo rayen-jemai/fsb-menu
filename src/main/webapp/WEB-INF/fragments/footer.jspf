@@ -1,0 +1,16 @@
+</main>
+
+<footer class="bg-white border-t border-[#E4E4E7] mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-[#A1A1AA]">
+        <div class="flex items-center gap-2">
+            <span class="font-medium text-[#52525B]">FSB Menu</span>
+            <span>&middot;</span>
+            <span>JEE Project &mdash; FSB</span>
+        </div>
+        <div class="tabular-nums">
+            Today: <span class="text-[#52525B]"><nut:date /></span>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

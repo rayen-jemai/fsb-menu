@@ -1,0 +1,29 @@
+# Maven build outputs
+target/
+
+# Environment & secret files
+.env
+.env.local
+*.env
+!.env.example
+
+# Embedded H2 database files
+*.mv.db
+*.trace.db
+data/
+
+# Eclipse IDE metadata
+.project
+.classpath
+.settings/
+.metadata/
+
+# IntelliJ IDEA & VS Code
+.idea/
+*.iml
+.vscode/
+
+# Logs & OS temp files
+*.log
+.DS_Store
+Thumbs.db
